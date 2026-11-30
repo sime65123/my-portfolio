@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/reveal"
+import { SpotlightGrid } from "@/components/spotlight-grid"
 import { portfolioData } from "@/lib/portfolio-data"
 
 export function StackSection() {
@@ -21,13 +22,13 @@ export function StackSection() {
           </Reveal>
         </div>
 
-        <ol className="mt-14 grid gap-px border border-navy-line bg-navy-line sm:grid-cols-2 lg:grid-cols-4">
+        <SpotlightGrid as="ol" className="mt-14 grid gap-px border border-navy-line bg-navy-line sm:grid-cols-2 lg:grid-cols-4">
           {stack.map((stage, i) => (
-            <li key={stage.id} className="bg-navy">
+            <li key={stage.id} className="spot card-top bg-navy">
               <Reveal delay={i * 0.08} className="flex h-full flex-col p-6">
                 <div className="flex items-center justify-between">
                   <span className="label text-mint">{stage.kicker}</span>
-                  <span className="label text-navy-faint">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="card-num label text-navy-faint">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <h3 className="t-h3 mt-5 text-[1.375rem] text-[#f2f5fb]">{stage.name}</h3>
                 <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed">{stage.note}</p>
@@ -44,7 +45,7 @@ export function StackSection() {
               </Reveal>
             </li>
           ))}
-        </ol>
+        </SpotlightGrid>
       </div>
     </section>
   )

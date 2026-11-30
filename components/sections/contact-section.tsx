@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Check, Copy } from "lucide-react"
+import { ArrowRight, Check, Copy } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { portfolioData } from "@/lib/portfolio-data"
 
@@ -112,13 +112,13 @@ export function ContactSection() {
             aria-describedby="form-status"
           >
             <div className="grid gap-6 sm:grid-cols-2">
-              <div>
+              <div className="field-wrap">
                 <label htmlFor="name" className="label text-ink-soft">
                   Nom
                 </label>
                 <input id="name" name="name" type="text" required autoComplete="name" className="field mt-2" />
               </div>
-              <div>
+              <div className="field-wrap">
                 <label htmlFor="email" className="label text-ink-soft">
                   Adresse e-mail
                 </label>
@@ -126,7 +126,7 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div>
+            <div className="field-wrap">
               <label htmlFor="message" className="label text-ink-soft">
                 Votre projet
               </label>
@@ -146,6 +146,11 @@ export function ContactSection() {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <button type="submit" disabled={status === "sending"} className="btn btn-primary">
                 {status === "sending" ? "Envoi en cours" : "Envoyer le message"}
+                {status === "sending" ? (
+                  <span aria-hidden className="size-3.5 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-none" />
+                ) : (
+                  <ArrowRight className="size-4" aria-hidden />
+                )}
               </button>
 
               <p id="form-status" role="status" className="text-sm">

@@ -83,7 +83,7 @@ export default function RootLayout({
     <html lang="fr" suppressHydrationWarning>
       <head>
         <noscript>
-          <style>{`[data-rv]{opacity:1!important;transform:none!important;clip-path:none!important}.rise,.photo-reveal{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}#intro{display:none!important}`}</style>
+          <style>{`[data-rv]{opacity:1!important;transform:none!important;clip-path:none!important}.rise,.photo-reveal,.split-word>span{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}#intro{display:none!important}`}</style>
         </noscript>
       </head>
       <body className="antialiased">

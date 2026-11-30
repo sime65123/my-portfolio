@@ -53,6 +53,9 @@
   --input: var(--line);
   --ring: var(--brand);
   --radius: 0.25rem;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .dark {
@@ -245,8 +248,11 @@
     font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
   }
 
-  /* Boutons */
+  /* Boutons : un aplat glisse depuis le bas au survol, léger enfoncement au clic. */
   .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -259,15 +265,53 @@
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s,
+      transform 0.2s var(--ease-out),
+      box-shadow 0.3s;
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .btn:hover::before {
+    transform: scaleY(1);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn svg {
+    transition: transform 0.3s var(--ease-out);
+  }
+  .btn:hover svg.lucide-arrow-up-right {
+    transform: translate(2px, -2px);
+  }
+  .btn:hover svg.lucide-arrow-right {
+    transform: translateX(3px);
+  }
+  .btn:hover svg.lucide-download {
+    animation: nudge-down 0.7s var(--ease-out);
+  }
+  .btn:hover svg.lucide-arrow-up {
+    animation: nudge-up 0.7s var(--ease-out);
   }
   .btn-primary {
     background: var(--btn-bg);
     color: var(--btn-fg);
   }
-  .btn-primary:hover {
+  .btn-primary::before {
     background: var(--brand);
+  }
+  .btn-primary:hover {
     color: var(--surface);
+    box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--brand) 80%, transparent);
   }
   .dark .btn-primary:hover {
     color: #0e1411;
@@ -275,6 +319,9 @@
   .btn-outline {
     border: 1px solid var(--ink-faint);
     color: var(--ink);
+  }
+  .btn-outline::before {
+    background: var(--brand-tint);
   }
   .btn-outline:hover {
     border-color: var(--brand);
@@ -313,18 +360,43 @@
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink-soft);
+    transition: border-color 0.25s, color 0.25s, background-color 0.25s, transform 0.25s var(--ease-out);
+  }
+  .group:hover .chip,
+  .ledger-row[data-active="true"] .chip {
+    border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
+  }
+  li.chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand);
+    color: var(--brand);
   }
 
+  /* Lien souligné : filet discret, puis un trait plein qui se trace au survol. */
   .u-link {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.28em;
-    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-    transition: color 0.2s, text-decoration-color 0.2s;
+    text-decoration: none;
+    background-image:
+      linear-gradient(currentColor, currentColor),
+      linear-gradient(color-mix(in srgb, currentColor 35%, transparent), color-mix(in srgb, currentColor 35%, transparent));
+    background-size:
+      0% 1px,
+      100% 1px;
+    background-position:
+      0 100%,
+      0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 0.08em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+      color 0.25s,
+      background-size 0.45s var(--ease-out);
   }
   .u-link:hover {
     color: var(--brand);
-    text-decoration-color: currentColor;
+    background-size:
+      100% 1px,
+      100% 1px;
   }
 
   /* Champs de formulaire */
@@ -349,20 +421,49 @@
 
   /* Ligne du registre de projets */
   .ledger-row {
-    transition: background-color 0.2s;
+    position: relative;
+    transition: background-color 0.3s;
   }
-  .ledger-row .ledger-arrow {
-    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  .ledger-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--brand);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s var(--ease-out);
+  }
+  .ledger-row .ledger-arrow,
+  .ledger-row .ledger-title,
+  .ledger-row .ledger-num {
+    transition:
+      transform 0.35s var(--ease-out),
+      color 0.25s;
+  }
+  .ledger-row:hover .ledger-arrow,
+  .ledger-row:focus-visible .ledger-arrow {
+    transform: translate(3px, -3px);
+    color: var(--brand);
   }
   @media (min-width: 1024px) {
     .ledger-row[data-active="true"] {
-      background: var(--surface-mid);
+      background: var(--surface-low);
+    }
+    .ledger-row[data-active="true"]::before {
+      transform: scaleY(1);
     }
     .ledger-row[data-active="true"] .ledger-arrow {
       transform: translate(3px, -3px);
       color: var(--brand);
     }
     .ledger-row[data-active="true"] .ledger-title {
+      color: var(--brand);
+      transform: translateX(6px);
+    }
+    .ledger-row[data-active="true"] .ledger-num {
       color: var(--brand);
     }
   }
@@ -590,8 +691,9 @@
 }
 [data-rv="rise"] {
   opacity: 0;
-  transform: translateY(16px);
-  transition-property: opacity, transform;
+  transform: translateY(22px);
+  filter: blur(6px);
+  transition-property: opacity, transform, filter;
 }
 [data-rv="mask"] {
   clip-path: inset(0 0 100% 0);
@@ -607,6 +709,7 @@
 [data-rv][data-in="true"] {
   opacity: 1;
   transform: none;
+  filter: none;
   clip-path: inset(-0.3em -0.3em -0.5em -0.3em);
 }
 
@@ -623,6 +726,355 @@
   50% {
     opacity: 0;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Finitions : texture, héros, bandeau, cartes, menu                   */
+/* ------------------------------------------------------------------ */
+
+/* Grain de papier très discret sur toute la page. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark body::after {
+  opacity: 0.05;
+}
+
+@keyframes nudge-down {
+  40% {
+    transform: translateY(3px);
+  }
+}
+@keyframes nudge-up {
+  40% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Quadrillage du héros, fondu sur les bords, qui dérive lentement. */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 20%, transparent 75%);
+  animation: grid-drift 40s linear infinite;
+}
+.dark .hero-grid {
+  opacity: 0.35;
+}
+@keyframes grid-drift {
+  to {
+    background-position:
+      56px 56px,
+      56px 56px;
+  }
+}
+/* Halo vert doux derrière le portrait */
+.hero-glow {
+  position: absolute;
+  inset: 10% -10% auto auto;
+  width: 60%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--mint) 55%, transparent), transparent 65%);
+  filter: blur(40px);
+  opacity: 0.55;
+}
+.dark .hero-glow {
+  opacity: 0.18;
+}
+
+/* Titre : chaque mot monte de derrière un cache. */
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.split-word > span {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: word-up 1s var(--ease-out) both;
+  animation-delay: calc(var(--d, 0s) + 2.15s);
+}
+.intro-skip .split-word > span {
+  animation-delay: var(--d, 0s);
+}
+@keyframes word-up {
+  to {
+    transform: none;
+  }
+}
+
+/* Portrait : zoom lent au survol, repères qui s'écartent, balayage une fois révélé. */
+.hero-photo img {
+  transition:
+    transform 1.2s var(--ease-out),
+    filter 0.6s;
+}
+.hero-figure:hover .hero-photo img {
+  transform: scale(1.045);
+}
+.hero-figure .corner {
+  transition:
+    transform 0.5s var(--ease-out),
+    border-color 0.3s;
+}
+.hero-figure:hover .corner {
+  border-color: var(--brand);
+}
+.hero-figure:hover .corner-tl {
+  transform: translate(-4px, -4px);
+}
+.hero-figure:hover .corner-tr {
+  transform: translate(4px, -4px);
+}
+.hero-figure:hover .corner-bl {
+  transform: translate(-4px, 4px);
+}
+.hero-figure:hover .corner-br {
+  transform: translate(4px, 4px);
+}
+.photo-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 30%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--mint) 45%, transparent) 85%, var(--mint));
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  animation: photo-scan 1.6s var(--ease-in-out) both;
+  animation-delay: calc(var(--d, 0s) + 2.15s);
+}
+.intro-skip .photo-scan {
+  animation-delay: var(--d, 0s);
+}
+@keyframes photo-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(340%);
+  }
+}
+
+/* Icônes sociales : léger soulèvement */
+.icon-btn {
+  transition:
+    border-color 0.25s,
+    color 0.25s,
+    background-color 0.25s,
+    transform 0.3s var(--ease-out);
+}
+.icon-btn:hover {
+  transform: translateY(-3px);
+  background: var(--brand-tint);
+}
+
+/* Bandeau défilant des outils */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Aperçu des projets : chaque nouveau visuel se dévoile en balayage. */
+.preview-swap {
+  animation: preview-swap 0.6s var(--ease-out) both;
+}
+.preview-swap img {
+  animation: preview-zoom 1.2s var(--ease-out) both;
+}
+@keyframes preview-swap {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes preview-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+.fade-swap {
+  animation: rise 0.5s var(--ease-out) both;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Cartes : halo qui suit le pointeur (variables posées par SpotlightGrid) et filet supérieur. */
+.spot {
+  position: relative;
+}
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(
+    22rem circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--spot, var(--brand)) 14%, transparent),
+    transparent 70%
+  );
+}
+.spot:hover::after {
+  opacity: 1;
+}
+.on-navy .spot {
+  --spot: var(--mint);
+}
+.card-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: 1;
+  background: var(--spot, var(--brand));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.card-top:hover::before {
+  transform: scaleX(1);
+}
+.card-num {
+  transition:
+    color 0.3s,
+    transform 0.4s var(--ease-out);
+}
+.card-top:hover .card-num {
+  color: var(--spot, var(--brand));
+  transform: translateX(-4px);
+}
+.on-navy .card-top li {
+  transition:
+    border-color 0.25s,
+    color 0.25s;
+}
+.on-navy .card-top:hover li {
+  border-color: rgb(176 241 205 / 0.35);
+}
+
+/* Lignes du parcours */
+.journey-row {
+  position: relative;
+  transition: background-color 0.3s;
+}
+.journey-row:hover {
+  background: color-mix(in srgb, var(--surface-mid) 60%, transparent);
+}
+.journey-row h3 {
+  transition:
+    color 0.25s,
+    transform 0.35s var(--ease-out);
+}
+.journey-row:hover h3 {
+  color: var(--brand);
+  transform: translateX(4px);
+}
+
+/* Étapes du processus : le filet se remplit au survol */
+.step {
+  position: relative;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 1.5rem;
+  top: -1px;
+  height: 2px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.step:hover::before {
+  transform: scaleX(1);
+}
+
+/* Menu mobile : panneau qui descend, liens en cascade */
+.menu-panel {
+  animation: menu-in 0.45s var(--ease-out) both;
+}
+.menu-panel li {
+  opacity: 0;
+  animation: rise 0.5s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 0.05s + 0.1s);
+  transform: translateY(12px);
+}
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Bascule de thème : l'icône tourne en apparaissant */
+.icon-swap {
+  animation: icon-swap 0.5s var(--ease-out) both;
+}
+@keyframes icon-swap {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
+}
+
+/* Champs de formulaire : l'étiquette s'allume au focus */
+.field-wrap:focus-within label {
+  color: var(--brand);
+}
+.field-wrap label {
+  transition: color 0.2s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -644,7 +1096,29 @@
     transition: none !important;
   }
   .caret,
-  .pulse-dot::after {
-    animation: none;
+  .pulse-dot::after,
+  .marquee-track,
+  .hero-grid,
+  .photo-scan,
+  .split-word > span,
+  .preview-swap,
+  .preview-swap img,
+  .fade-swap,
+  .menu-panel,
+  .menu-panel li,
+  .icon-swap,
+  .btn svg {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .photo-scan {
+    display: none;
+  }
+  .btn::before,
+  .ledger-row::before,
+  .card-top::before,
+  .step::before {
+    transition: none;
   }
 }

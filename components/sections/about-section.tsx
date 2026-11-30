@@ -35,10 +35,10 @@ export function AboutSection() {
                 <Reveal delay={i * 0.08} className="h-full">
                   <Link
                     href={`/projects/${item.project}`}
-                    className="group flex h-full flex-col justify-between gap-6 p-5 transition-colors hover:bg-surface-mid"
+                    className="card-top group relative flex h-full flex-col justify-between gap-6 p-5 transition-colors duration-300 hover:bg-surface-mid"
                   >
                     <div>
-                      <h3 className="t-h3">{item.title}</h3>
+                      <h3 className="t-h3 transition-colors duration-300 group-hover:text-brand">{item.title}</h3>
                       <p className="mt-2 text-ink-soft">{item.text}</p>
                     </div>
                     <span className="label flex items-center gap-1.5 text-brand">
