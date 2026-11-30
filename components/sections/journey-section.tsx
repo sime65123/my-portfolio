@@ -17,8 +17,8 @@ export function JourneySection() {
         <div className="lg:col-span-8">
           <ol className="border-t border-line">
             {education.map((item, i) => (
-              <li key={item.id} className="border-b border-line">
-                <Reveal delay={i * 0.06} className="grid gap-1 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6">
+              <li key={item.id} className="journey-row border-b border-line">
+                <Reveal delay={i * 0.06} className="grid gap-1 px-1 py-6 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:px-3">
                   <p className="label flex items-center gap-2 pt-1 text-ink-faint">
                     {item.current && <span aria-hidden className="pulse-dot" />}
                     <span className={item.current ? "text-brand" : undefined}>{item.period}</span>
@@ -44,7 +44,7 @@ export function JourneySection() {
             <h3 className="label text-brand">Certifications</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {certifications.map((c) => (
-                <li key={c.name} className="chip text-sm">
+                <li key={c.name} className="chip cursor-default text-sm">
                   {c.name}
                 </li>
               ))}

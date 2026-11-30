@@ -31,7 +31,7 @@ export function ProjectsSection() {
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <ul className="border-t border-line lg:col-span-7" onMouseLeave={() => undefined}>
+          <ul className="border-t border-line lg:col-span-7">
             {projects.map((project, i) => (
               <li key={project.id} className="border-b border-line">
                 <Reveal delay={i * 0.04}>
@@ -42,7 +42,7 @@ export function ProjectsSection() {
                     onMouseEnter={() => setActiveId(project.id)}
                     onFocus={() => setActiveId(project.id)}
                   >
-                    <span className="label pt-1.5 text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="ledger-num label pt-1.5 text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
                     <span>
                       <span className="ledger-title t-h3 block text-[1.375rem] transition-colors">
                         {project.title}
@@ -66,17 +66,16 @@ export function ProjectsSection() {
           {/* Aperçu : suit le projet survolé (ordinateur uniquement). */}
           <aside className="hidden lg:col-span-5 lg:block" aria-hidden>
             <div className="sticky top-28">
-              <ProjectCover
-                key={active.id}
-                project={active}
-                className="aspect-[4/3] w-full border border-line"
-                sizes="40vw"
-              />
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-line bg-surface-mid">
+                <ProjectCover key={active.id} project={active} className="preview-swap absolute inset-0" sizes="40vw" />
+              </div>
+              <div key={`t-${active.id}`} className="fade-swap">
               <p className="label mt-3 flex justify-between text-ink-faint">
                 <span>{active.title}</span>
                 <span>{active.status ?? "Réalisé"}</span>
               </p>
               <p className="mt-2 text-ink-soft">{active.summary}</p>
+              </div>
             </div>
           </aside>
         </div>
