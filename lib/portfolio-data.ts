@@ -180,7 +180,6 @@ export const portfolioData = {
         "Sécurité des données par règles RLS Supabase, et envoi d’images fiabilisé",
       ],
       stack: ["Flutter", "Riverpod", "GoRouter", "Supabase", "CinetPay"],
-      image: "/camerimmo.png",
       cover: "green",
       links: [],
       nodes: [
@@ -246,7 +245,6 @@ export const portfolioData = {
         "Une version bilingue français/anglais, en cours",
       ],
       stack: ["HTML", "CSS", "JavaScript", "FormSubmit"],
-      image: "/gymzone.png",
       cover: "green",
       links: [{ label: "Voir le site", href: "https://ktisgroupsarl.netlify.app/", kind: "demo" }],
     },
