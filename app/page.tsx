@@ -8,6 +8,7 @@ import { StackSection } from "@/components/sections/stack-section"
 import { ServicesSection } from "@/components/sections/services-section"
 import { JourneySection } from "@/components/sections/journey-section"
 import { ContactSection } from "@/components/sections/contact-section"
+import { ToolMarquee } from "@/components/tool-marquee"
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
       <Navigation />
       <main>
         <HeroSection />
+        <ToolMarquee />
         <AboutSection />
         <ProjectsSection />
         <StackSection />
